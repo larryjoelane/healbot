@@ -6,8 +6,13 @@ import (
 	"context"
 	"errors"
 
+	"time"
+
 	"github.com/larryjoelane/healbot/internal/model"
 )
+
+// DefaultQueryLookback is the Query API timespan used when poller.lookback is empty.
+const DefaultQueryLookback = 15 * time.Minute
 
 // ErrAtCapacity means scale-out would pass the configured ceiling.
 var ErrAtCapacity = errors.New("already at the configured instance ceiling")
@@ -22,7 +27,9 @@ type Runtime interface {
 	RollbackRevision(ctx context.Context, resourceID, revision string) error
 	ListChanges(ctx context.Context, resourceID string) ([]model.Deployment, error)
 	Health(ctx context.Context, resourceID string) (model.HealthStatus, error)
-	QuerySignals(ctx context.Context, kql string) ([]model.Signal, error)
+	// QuerySignals runs kql. lookback is the Query API timespan. A non-positive
+	// value means DefaultQueryLookback.
+	QuerySignals(ctx context.Context, kql string, lookback time.Duration) ([]model.Signal, error)
 }
 
 // Call records a mutation for tests.

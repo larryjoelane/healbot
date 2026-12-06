@@ -1,0 +1,227 @@
+{
+  "tables": [
+    {
+      "name": "PrimaryResult",
+      "columns": [
+        {
+          "name": "AppRoleInstance",
+          "type": "string"
+        },
+        {
+          "name": "AppRoleName",
+          "type": "string"
+        },
+        {
+          "name": "AppVersion",
+          "type": "string"
+        },
+        {
+          "name": "_BilledSize",
+          "type": "real"
+        },
+        {
+          "name": "ClientBrowser",
+          "type": "string"
+        },
+        {
+          "name": "ClientCity",
+          "type": "string"
+        },
+        {
+          "name": "ClientCountryOrRegion",
+          "type": "string"
+        },
+        {
+          "name": "ClientIP",
+          "type": "string"
+        },
+        {
+          "name": "ClientModel",
+          "type": "string"
+        },
+        {
+          "name": "ClientOS",
+          "type": "string"
+        },
+        {
+          "name": "ClientStateOrProvince",
+          "type": "string"
+        },
+        {
+          "name": "ClientType",
+          "type": "string"
+        },
+        {
+          "name": "DurationMs",
+          "type": "real"
+        },
+        {
+          "name": "Id",
+          "type": "string"
+        },
+        {
+          "name": "IKey",
+          "type": "string"
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string"
+        },
+        {
+          "name": "ItemCount",
+          "type": "int"
+        },
+        {
+          "name": "Measurements",
+          "type": "dynamic"
+        },
+        {
+          "name": "Name",
+          "type": "string"
+        },
+        {
+          "name": "OperationId",
+          "type": "string"
+        },
+        {
+          "name": "OperationName",
+          "type": "string"
+        },
+        {
+          "name": "ParentId",
+          "type": "string"
+        },
+        {
+          "name": "Properties",
+          "type": "dynamic"
+        },
+        {
+          "name": "ReferencedItemId",
+          "type": "string"
+        },
+        {
+          "name": "ReferencedType",
+          "type": "string"
+        },
+        {
+          "name": "ResourceGUID",
+          "type": "string"
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string"
+        },
+        {
+          "name": "ResultCode",
+          "type": "string"
+        },
+        {
+          "name": "SDKVersion",
+          "type": "string"
+        },
+        {
+          "name": "SessionId",
+          "type": "string"
+        },
+        {
+          "name": "Source",
+          "type": "string"
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string"
+        },
+        {
+          "name": "Success",
+          "type": "bool"
+        },
+        {
+          "name": "SyntheticSource",
+          "type": "string"
+        },
+        {
+          "name": "TenantId",
+          "type": "string"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime"
+        },
+        {
+          "name": "Type",
+          "type": "string"
+        },
+        {
+          "name": "Url",
+          "type": "string"
+        },
+        {
+          "name": "UserAccountId",
+          "type": "string"
+        },
+        {
+          "name": "UserAuthenticatedId",
+          "type": "string"
+        },
+        {
+          "name": "UserId",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        [
+          "example",
+          "example",
+          "example",
+          1.5,
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          1.5,
+          "example",
+          "example",
+          "example",
+          1,
+          {
+            "source": "healbot-fixture"
+          },
+          "example",
+          "example",
+          "POST /v1/orders",
+          "example",
+          {
+            "ResourceId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-rg/providers/Microsoft.Web/sites/example-api"
+          },
+          "example",
+          "example",
+          "example",
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-rg/providers/microsoft.insights/components/example-ai",
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          true,
+          "example",
+          "example",
+          "2026-11-13T14:02:01.123Z",
+          "AppRequests",
+          "example",
+          "example",
+          "example",
+          "example"
+        ]
+      ]
+    }
+  ]
+}

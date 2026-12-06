@@ -4,8 +4,12 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
+	"io"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -169,5 +173,30 @@ func TestAzureConsoleOmitsAdminToken(t *testing.T) {
 	}
 	if !bytes.Contains(rec.Body.Bytes(), []byte(`type="password"`)) {
 		t.Fatal("azure console should ask for the admin token")
+	}
+}
+
+func TestStatusSurfacesPollerError(t *testing.T) {
+	srv := testServer(t)
+	srv.Config.Poller.Enabled = true
+	srv.Fake.QueryErr = errors.New("failed to resolve table 'exceptions'")
+	srv.Poller = &pipeline.Poller{
+		KQL:      "exceptions | take 1",
+		Lookback: 15 * time.Minute,
+		RT:       srv.Fake,
+		Pipe:     srv.Pipe,
+		Logger:   slog.New(slog.NewTextHandler(io.Discard, nil)),
+	}
+	if _, err := srv.Poller.Once(context.Background()); err == nil || !strings.Contains(err.Error(), "exceptions") {
+		t.Fatal(err)
+	}
+	req := httptest.NewRequest(http.MethodGet, "/v1/control/status", nil)
+	rec := httptest.NewRecorder()
+	srv.Handler().ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), "failed to resolve table 'exceptions'") {
+		t.Fatalf("%d %s", rec.Code, rec.Body.String())
+	}
+	if !strings.Contains(rec.Body.String(), `"enabled": true`) {
+		t.Fatal(rec.Body.String())
 	}
 }

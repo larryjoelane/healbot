@@ -1,0 +1,1961 @@
+{
+  "source": "https://github.com/MicrosoftDocs/azure-monitor-docs/tree/main/articles/azure-monitor/reference/tables",
+  "retrieved": "2026-12-06",
+  "refresh": "go run ./scripts/refresh-azure-schema",
+  "tables": {
+    "AppAvailabilityResults": {
+      "source": "https://raw.githubusercontent.com/MicrosoftDocs/azure-monitor-docs/main/articles/azure-monitor/reference/tables/appavailabilityresults.md",
+      "learn": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/appavailabilityresults",
+      "attributes": {
+        "Auxiliary / Lake table support": "No",
+        "Basic table support": "No",
+        "Categories": "Applications",
+        "DCR workspace transformation support": "Yes",
+        "Ingestion API support": "No",
+        "Resource types": "microsoft.insights/components",
+        "Sample Queries": "-",
+        "Solutions": "LogManagement"
+      },
+      "columns": [
+        {
+          "name": "AppRoleInstance",
+          "type": "string",
+          "description": "Role instance of the application."
+        },
+        {
+          "name": "AppRoleName",
+          "type": "string",
+          "description": "Role name of the application."
+        },
+        {
+          "name": "AppVersion",
+          "type": "string",
+          "description": "Version of the application."
+        },
+        {
+          "name": "_BilledSize",
+          "type": "real",
+          "description": "The record size in bytes"
+        },
+        {
+          "name": "ClientBrowser",
+          "type": "string",
+          "description": "Browser running on the client device."
+        },
+        {
+          "name": "ClientCity",
+          "type": "string",
+          "description": "City where the client device is located."
+        },
+        {
+          "name": "ClientCountryOrRegion",
+          "type": "string",
+          "description": "Country or region where the client device is located."
+        },
+        {
+          "name": "ClientIP",
+          "type": "string",
+          "description": "IP address of the client device."
+        },
+        {
+          "name": "ClientModel",
+          "type": "string",
+          "description": "Model of the client device."
+        },
+        {
+          "name": "ClientOS",
+          "type": "string",
+          "description": "Operating system of the client device."
+        },
+        {
+          "name": "ClientStateOrProvince",
+          "type": "string",
+          "description": "State or province where the client device is located."
+        },
+        {
+          "name": "ClientType",
+          "type": "string",
+          "description": "Type of the client device."
+        },
+        {
+          "name": "DurationMs",
+          "type": "real",
+          "description": "Number of milliseconds it took to finish the test."
+        },
+        {
+          "name": "Id",
+          "type": "string",
+          "description": "Unique ID of the availability test."
+        },
+        {
+          "name": "IKey",
+          "type": "string",
+          "description": "Instrumentation key of the Azure resource."
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string",
+          "description": "Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account"
+        },
+        {
+          "name": "ItemCount",
+          "type": "int",
+          "description": "Number of telemetry items represented by a single sample item."
+        },
+        {
+          "name": "Location",
+          "type": "string",
+          "description": "The location from where the test ran."
+        },
+        {
+          "name": "Measurements",
+          "type": "dynamic",
+          "description": "Application-defined measurements."
+        },
+        {
+          "name": "Message",
+          "type": "string",
+          "description": "Application-defined message."
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "description": "Availability Test Name."
+        },
+        {
+          "name": "OperationId",
+          "type": "string",
+          "description": "Application-defined operation ID."
+        },
+        {
+          "name": "OperationName",
+          "type": "string",
+          "description": "Application-defined name of the overall operation. The OperationName values typically match the Name values for AppRequests."
+        },
+        {
+          "name": "ParentId",
+          "type": "string",
+          "description": "ID of the parent operation."
+        },
+        {
+          "name": "Properties",
+          "type": "dynamic",
+          "description": "Application-defined properties."
+        },
+        {
+          "name": "ResourceGUID",
+          "type": "string",
+          "description": "Unique, persistent identifier of an Azure resource."
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string",
+          "description": "A unique identifier for the resource that the record is associated with"
+        },
+        {
+          "name": "SDKVersion",
+          "type": "string",
+          "description": "Version of the SDK used by the application to generate this telemetry item."
+        },
+        {
+          "name": "SessionId",
+          "type": "string",
+          "description": "Application-defined session ID."
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string",
+          "description": "The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string",
+          "description": "A unique identifier for the subscription that the record is associated with"
+        },
+        {
+          "name": "Success",
+          "type": "bool",
+          "description": "The result of test."
+        },
+        {
+          "name": "SyntheticSource",
+          "type": "string",
+          "description": "Synthetic source of the operation."
+        },
+        {
+          "name": "TenantId",
+          "type": "string",
+          "description": "The Log Analytics workspace ID"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime",
+          "description": "Date and time when availability result was recorded."
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "description": "The name of the table"
+        },
+        {
+          "name": "UserAccountId",
+          "type": "string",
+          "description": "Application-defined account associated with the user."
+        },
+        {
+          "name": "UserAuthenticatedId",
+          "type": "string",
+          "description": "Persistent string that uniquely represents each authenticated user in the application."
+        },
+        {
+          "name": "UserId",
+          "type": "string",
+          "description": "Anonymous ID of a user accessing the application."
+        }
+      ]
+    },
+    "AppDependencies": {
+      "source": "https://raw.githubusercontent.com/MicrosoftDocs/azure-monitor-docs/main/articles/azure-monitor/reference/tables/appdependencies.md",
+      "learn": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/appdependencies",
+      "attributes": {
+        "Auxiliary / Lake table support": "No",
+        "Basic table support": "No",
+        "Categories": "Applications",
+        "DCR workspace transformation support": "Yes",
+        "Ingestion API support": "No",
+        "Resource types": "microsoft.insights/components",
+        "Sample Queries": "[Yes](/azure/azure-monitor/reference/queries/appdependencies)",
+        "Solutions": "LogManagement"
+      },
+      "columns": [
+        {
+          "name": "AppRoleInstance",
+          "type": "string",
+          "description": "Role instance of the application."
+        },
+        {
+          "name": "AppRoleName",
+          "type": "string",
+          "description": "Role name of the application."
+        },
+        {
+          "name": "AppVersion",
+          "type": "string",
+          "description": "Version of the application."
+        },
+        {
+          "name": "_BilledSize",
+          "type": "real",
+          "description": "The record size in bytes"
+        },
+        {
+          "name": "ClientBrowser",
+          "type": "string",
+          "description": "Browser running on the client device."
+        },
+        {
+          "name": "ClientCity",
+          "type": "string",
+          "description": "City where the client device is located."
+        },
+        {
+          "name": "ClientCountryOrRegion",
+          "type": "string",
+          "description": "Country or region where the client device is located."
+        },
+        {
+          "name": "ClientIP",
+          "type": "string",
+          "description": "IP address of the client device."
+        },
+        {
+          "name": "ClientModel",
+          "type": "string",
+          "description": "Model of the client device."
+        },
+        {
+          "name": "ClientOS",
+          "type": "string",
+          "description": "Operating system of the client device."
+        },
+        {
+          "name": "ClientStateOrProvince",
+          "type": "string",
+          "description": "State or province where the client device is located."
+        },
+        {
+          "name": "ClientType",
+          "type": "string",
+          "description": "Type of the client device."
+        },
+        {
+          "name": "Data",
+          "type": "string",
+          "description": "Detailed information about the dependency call, such as a full URI or a SQL statement."
+        },
+        {
+          "name": "DependencyType",
+          "type": "string",
+          "description": "Dependency type, such as HTTP or SQL."
+        },
+        {
+          "name": "DurationMs",
+          "type": "real",
+          "description": "Number of milliseconds the dependency call took to complete."
+        },
+        {
+          "name": "Id",
+          "type": "string",
+          "description": "Application-generated, unique ID of the dependency call."
+        },
+        {
+          "name": "IKey",
+          "type": "string",
+          "description": "Instrumentation key of the Azure resource."
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string",
+          "description": "Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account"
+        },
+        {
+          "name": "ItemCount",
+          "type": "int",
+          "description": "Number of telemetry items represented by a single sample item."
+        },
+        {
+          "name": "Measurements",
+          "type": "dynamic",
+          "description": "Application-defined measurements."
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "description": "Dependency name, such as an URI query without parameters or a SQL server table name."
+        },
+        {
+          "name": "OperationId",
+          "type": "string",
+          "description": "Application-defined operation ID."
+        },
+        {
+          "name": "OperationName",
+          "type": "string",
+          "description": "Application-defined name of the overall operation. The OperationName values typically match the Name values for AppRequests."
+        },
+        {
+          "name": "ParentId",
+          "type": "string",
+          "description": "ID of the parent operation."
+        },
+        {
+          "name": "Properties",
+          "type": "dynamic",
+          "description": "Application-defined properties."
+        },
+        {
+          "name": "ReferencedItemId",
+          "type": "string",
+          "description": "Id of the item with additional details about the dependency call."
+        },
+        {
+          "name": "ReferencedType",
+          "type": "string",
+          "description": "Name of the table with additional details about the dependency call."
+        },
+        {
+          "name": "ResourceGUID",
+          "type": "string",
+          "description": "Unique, persistent identifier of an Azure resource."
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string",
+          "description": "A unique identifier for the resource that the record is associated with"
+        },
+        {
+          "name": "ResultCode",
+          "type": "string",
+          "description": "Result code returned to the application by the dependency call."
+        },
+        {
+          "name": "SDKVersion",
+          "type": "string",
+          "description": "Version of the SDK used by the application to generate this telemetry item."
+        },
+        {
+          "name": "SessionId",
+          "type": "string",
+          "description": "Application-defined session ID."
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string",
+          "description": "The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string",
+          "description": "A unique identifier for the subscription that the record is associated with"
+        },
+        {
+          "name": "Success",
+          "type": "bool",
+          "description": "Indicates whether the dependency call completed successfully."
+        },
+        {
+          "name": "SyntheticSource",
+          "type": "string",
+          "description": "Synthetic source of the operation."
+        },
+        {
+          "name": "Target",
+          "type": "string",
+          "description": "Target of a dependency call, such as a Web or a SQL server name."
+        },
+        {
+          "name": "TenantId",
+          "type": "string",
+          "description": "The Log Analytics workspace ID"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime",
+          "description": "Date and time when dependency call was recorded."
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "description": "The name of the table"
+        },
+        {
+          "name": "UserAccountId",
+          "type": "string",
+          "description": "Application-defined account associated with the user."
+        },
+        {
+          "name": "UserAuthenticatedId",
+          "type": "string",
+          "description": "Persistent string that uniquely represents each authenticated user in the application."
+        },
+        {
+          "name": "UserId",
+          "type": "string",
+          "description": "Anonymous ID of a user accessing the application."
+        }
+      ]
+    },
+    "AppExceptions": {
+      "source": "https://raw.githubusercontent.com/MicrosoftDocs/azure-monitor-docs/main/articles/azure-monitor/reference/tables/appexceptions.md",
+      "learn": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/appexceptions",
+      "attributes": {
+        "Auxiliary / Lake table support": "No",
+        "Basic table support": "No",
+        "Categories": "Applications",
+        "DCR workspace transformation support": "Yes",
+        "Ingestion API support": "No",
+        "Resource types": "microsoft.insights/components",
+        "Sample Queries": "[Yes](/azure/azure-monitor/reference/queries/appexceptions)",
+        "Solutions": "LogManagement"
+      },
+      "columns": [
+        {
+          "name": "AppRoleInstance",
+          "type": "string",
+          "description": "Role instance of the application."
+        },
+        {
+          "name": "AppRoleName",
+          "type": "string",
+          "description": "Role name of the application."
+        },
+        {
+          "name": "AppVersion",
+          "type": "string",
+          "description": "Version of the application."
+        },
+        {
+          "name": "Assembly",
+          "type": "string",
+          "description": "Exception assembly."
+        },
+        {
+          "name": "_BilledSize",
+          "type": "real",
+          "description": "The record size in bytes"
+        },
+        {
+          "name": "ClientBrowser",
+          "type": "string",
+          "description": "Browser running on the client device."
+        },
+        {
+          "name": "ClientCity",
+          "type": "string",
+          "description": "City where the client device is located."
+        },
+        {
+          "name": "ClientCountryOrRegion",
+          "type": "string",
+          "description": "Country or region where the client device is located."
+        },
+        {
+          "name": "ClientIP",
+          "type": "string",
+          "description": "IP address of the client device."
+        },
+        {
+          "name": "ClientModel",
+          "type": "string",
+          "description": "Model of the client device."
+        },
+        {
+          "name": "ClientOS",
+          "type": "string",
+          "description": "Operating system of the client device."
+        },
+        {
+          "name": "ClientStateOrProvince",
+          "type": "string",
+          "description": "State or province where the client device is located."
+        },
+        {
+          "name": "ClientType",
+          "type": "string",
+          "description": "Type of the client device."
+        },
+        {
+          "name": "Details",
+          "type": "dynamic",
+          "description": "Details of the exception."
+        },
+        {
+          "name": "ExceptionType",
+          "type": "string",
+          "description": "Type of exception."
+        },
+        {
+          "name": "HandledAt",
+          "type": "string",
+          "description": "Where the exception was seen."
+        },
+        {
+          "name": "IKey",
+          "type": "string",
+          "description": "Instrumentation key of the Azure resource."
+        },
+        {
+          "name": "InnermostAssembly",
+          "type": "string",
+          "description": "Assembly of the innermost exception."
+        },
+        {
+          "name": "InnermostMessage",
+          "type": "string",
+          "description": "Message of the innermost exception."
+        },
+        {
+          "name": "InnermostMethod",
+          "type": "string",
+          "description": "Method of the innermost exception."
+        },
+        {
+          "name": "InnermostType",
+          "type": "string",
+          "description": "Type of the innermost exception."
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string",
+          "description": "Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account"
+        },
+        {
+          "name": "ItemCount",
+          "type": "int",
+          "description": "Number of telemetry items represented by a single sample item."
+        },
+        {
+          "name": "Measurements",
+          "type": "dynamic",
+          "description": "Application-defined measurements."
+        },
+        {
+          "name": "Message",
+          "type": "string",
+          "description": "Exception message."
+        },
+        {
+          "name": "Method",
+          "type": "string",
+          "description": "Exception method."
+        },
+        {
+          "name": "OperationId",
+          "type": "string",
+          "description": "Application-defined operation ID."
+        },
+        {
+          "name": "OperationName",
+          "type": "string",
+          "description": "Application-defined name of the overall operation. The OperationName values typically match the Name values for AppRequests."
+        },
+        {
+          "name": "OuterAssembly",
+          "type": "string",
+          "description": "Assembly of the outer exception."
+        },
+        {
+          "name": "OuterMessage",
+          "type": "string",
+          "description": "Message of the outer exception."
+        },
+        {
+          "name": "OuterMethod",
+          "type": "string",
+          "description": "Method of the outer exception."
+        },
+        {
+          "name": "OuterType",
+          "type": "string",
+          "description": "Type of the outer exception."
+        },
+        {
+          "name": "ParentId",
+          "type": "string",
+          "description": "ID of the parent operation."
+        },
+        {
+          "name": "ProblemId",
+          "type": "string",
+          "description": "Problem ID of the exception."
+        },
+        {
+          "name": "Properties",
+          "type": "dynamic",
+          "description": "Application-defined properties."
+        },
+        {
+          "name": "ResourceGUID",
+          "type": "string",
+          "description": "Unique, persistent identifier of an Azure resource."
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string",
+          "description": "A unique identifier for the resource that the record is associated with"
+        },
+        {
+          "name": "SDKVersion",
+          "type": "string",
+          "description": "Version of the SDK used by the application to generate this telemetry item."
+        },
+        {
+          "name": "SessionId",
+          "type": "string",
+          "description": "Application-defined session ID."
+        },
+        {
+          "name": "SeverityLevel",
+          "type": "int",
+          "description": "Severity level of the exception."
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string",
+          "description": "The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string",
+          "description": "A unique identifier for the subscription that the record is associated with"
+        },
+        {
+          "name": "SyntheticSource",
+          "type": "string",
+          "description": "Synthetic source of the operation."
+        },
+        {
+          "name": "TenantId",
+          "type": "string",
+          "description": "The Log Analytics workspace ID"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime",
+          "description": "Date and time when request was recorded."
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "description": "The name of the table"
+        },
+        {
+          "name": "UserAccountId",
+          "type": "string",
+          "description": "Application-defined account associated with the user."
+        },
+        {
+          "name": "UserAuthenticatedId",
+          "type": "string",
+          "description": "Persistent string that uniquely represents each authenticated user in the application."
+        },
+        {
+          "name": "UserId",
+          "type": "string",
+          "description": "Anonymous ID of a user accessing the application."
+        }
+      ]
+    },
+    "AppMetrics": {
+      "source": "https://raw.githubusercontent.com/MicrosoftDocs/azure-monitor-docs/main/articles/azure-monitor/reference/tables/appmetrics.md",
+      "learn": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/appmetrics",
+      "attributes": {
+        "Auxiliary / Lake table support": "No",
+        "Basic table support": "No",
+        "Categories": "Applications",
+        "DCR workspace transformation support": "Yes",
+        "Ingestion API support": "No",
+        "Resource types": "microsoft.insights/components",
+        "Sample Queries": "-",
+        "Solutions": "LogManagement"
+      },
+      "columns": [
+        {
+          "name": "AppRoleInstance",
+          "type": "string",
+          "description": "Role instance of the application."
+        },
+        {
+          "name": "AppRoleName",
+          "type": "string",
+          "description": "Role name of the application."
+        },
+        {
+          "name": "AppVersion",
+          "type": "string",
+          "description": "Version of the application."
+        },
+        {
+          "name": "_BilledSize",
+          "type": "real",
+          "description": "The record size in bytes"
+        },
+        {
+          "name": "ClientBrowser",
+          "type": "string",
+          "description": "Browser running on the client device."
+        },
+        {
+          "name": "ClientCity",
+          "type": "string",
+          "description": "City where the client device is located."
+        },
+        {
+          "name": "ClientCountryOrRegion",
+          "type": "string",
+          "description": "Country or region where the client device is located."
+        },
+        {
+          "name": "ClientIP",
+          "type": "string",
+          "description": "IP address of the client device."
+        },
+        {
+          "name": "ClientModel",
+          "type": "string",
+          "description": "Model of the client device."
+        },
+        {
+          "name": "ClientOS",
+          "type": "string",
+          "description": "Operating system of the client device."
+        },
+        {
+          "name": "ClientStateOrProvince",
+          "type": "string",
+          "description": "State or province where the client device is located."
+        },
+        {
+          "name": "ClientType",
+          "type": "string",
+          "description": "Type of the client device."
+        },
+        {
+          "name": "IKey",
+          "type": "string",
+          "description": "Instrumentation key of the Azure resource."
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string",
+          "description": "Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account"
+        },
+        {
+          "name": "ItemCount",
+          "type": "int",
+          "description": "The number of measurements that were aggregated into trackMetric(..) call."
+        },
+        {
+          "name": "Max",
+          "type": "real",
+          "description": "The maximum value in the measurements that were aggregated into trackMetric(..) call."
+        },
+        {
+          "name": "Min",
+          "type": "real",
+          "description": "The minimum value in the measurements that were aggregated into trackMetric(..) call."
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "description": "Application-defined name"
+        },
+        {
+          "name": "OperationId",
+          "type": "string",
+          "description": "Application-defined operation ID."
+        },
+        {
+          "name": "OperationName",
+          "type": "string",
+          "description": "Application-defined name of the overall operation. The OperationName values typically match the Name values for AppRequests."
+        },
+        {
+          "name": "ParentId",
+          "type": "string",
+          "description": "ID of the parent operation."
+        },
+        {
+          "name": "Properties",
+          "type": "dynamic",
+          "description": "Application-defined properties."
+        },
+        {
+          "name": "ResourceGUID",
+          "type": "string",
+          "description": "Unique, persistent identifier of an Azure resource."
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string",
+          "description": "A unique identifier for the resource that the record is associated with"
+        },
+        {
+          "name": "SDKVersion",
+          "type": "string",
+          "description": "Version of the SDK used by the application to generate this telemetry item."
+        },
+        {
+          "name": "SessionId",
+          "type": "string",
+          "description": "Application-defined session ID."
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string",
+          "description": "The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string",
+          "description": "A unique identifier for the subscription that the record is associated with"
+        },
+        {
+          "name": "Sum",
+          "type": "real",
+          "description": "This is the sum of the measurements. To get the mean value, divide by valueCount."
+        },
+        {
+          "name": "SyntheticSource",
+          "type": "string",
+          "description": "Synthetic source of the operation."
+        },
+        {
+          "name": "TenantId",
+          "type": "string",
+          "description": "The Log Analytics workspace ID"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime",
+          "description": "Date and time when metric was generated."
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "description": "The name of the table"
+        },
+        {
+          "name": "UserAccountId",
+          "type": "string",
+          "description": "Application-defined account associated with the user."
+        },
+        {
+          "name": "UserAuthenticatedId",
+          "type": "string",
+          "description": "Persistent string that uniquely represents each authenticated user in the application."
+        },
+        {
+          "name": "UserId",
+          "type": "string",
+          "description": "Anonymous ID of a user accessing the application."
+        }
+      ]
+    },
+    "AppRequests": {
+      "source": "https://raw.githubusercontent.com/MicrosoftDocs/azure-monitor-docs/main/articles/azure-monitor/reference/tables/apprequests.md",
+      "learn": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/apprequests",
+      "attributes": {
+        "Auxiliary / Lake table support": "No",
+        "Basic table support": "No",
+        "Categories": "Applications",
+        "DCR workspace transformation support": "Yes",
+        "Ingestion API support": "No",
+        "Resource types": "microsoft.insights/components",
+        "Sample Queries": "[Yes](/azure/azure-monitor/reference/queries/apprequests)",
+        "Solutions": "LogManagement"
+      },
+      "columns": [
+        {
+          "name": "AppRoleInstance",
+          "type": "string",
+          "description": "Role instance of the application."
+        },
+        {
+          "name": "AppRoleName",
+          "type": "string",
+          "description": "Role name of the application."
+        },
+        {
+          "name": "AppVersion",
+          "type": "string",
+          "description": "Version of the application."
+        },
+        {
+          "name": "_BilledSize",
+          "type": "real",
+          "description": "The record size in bytes"
+        },
+        {
+          "name": "ClientBrowser",
+          "type": "string",
+          "description": "Browser running on the client device."
+        },
+        {
+          "name": "ClientCity",
+          "type": "string",
+          "description": "City where the client device is located."
+        },
+        {
+          "name": "ClientCountryOrRegion",
+          "type": "string",
+          "description": "Country or region where the client device is located."
+        },
+        {
+          "name": "ClientIP",
+          "type": "string",
+          "description": "IP address of the client device."
+        },
+        {
+          "name": "ClientModel",
+          "type": "string",
+          "description": "Model of the client device."
+        },
+        {
+          "name": "ClientOS",
+          "type": "string",
+          "description": "Operating system of the client device."
+        },
+        {
+          "name": "ClientStateOrProvince",
+          "type": "string",
+          "description": "State or province where the client device is located."
+        },
+        {
+          "name": "ClientType",
+          "type": "string",
+          "description": "Type of the client device."
+        },
+        {
+          "name": "DurationMs",
+          "type": "real",
+          "description": "Number of milliseconds it took the application to handle the request."
+        },
+        {
+          "name": "Id",
+          "type": "string",
+          "description": "Application-generated, unique request ID."
+        },
+        {
+          "name": "IKey",
+          "type": "string",
+          "description": "Instrumentation key of the Azure resource."
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string",
+          "description": "Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account"
+        },
+        {
+          "name": "ItemCount",
+          "type": "int",
+          "description": "Number of telemetry items represented by a single sample item."
+        },
+        {
+          "name": "Measurements",
+          "type": "dynamic",
+          "description": "Application-defined measurements."
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "description": "Human-readable name of the request."
+        },
+        {
+          "name": "OperationId",
+          "type": "string",
+          "description": "Application-defined operation ID."
+        },
+        {
+          "name": "OperationName",
+          "type": "string",
+          "description": "Application-defined name of the overall operation. The OperationName values typically match the Name values for AppRequests."
+        },
+        {
+          "name": "ParentId",
+          "type": "string",
+          "description": "ID of the parent operation."
+        },
+        {
+          "name": "Properties",
+          "type": "dynamic",
+          "description": "Application-defined properties."
+        },
+        {
+          "name": "ReferencedItemId",
+          "type": "string",
+          "description": "Id of the item with additional details about the request."
+        },
+        {
+          "name": "ReferencedType",
+          "type": "string",
+          "description": "Name of the table with additional details about the request."
+        },
+        {
+          "name": "ResourceGUID",
+          "type": "string",
+          "description": "Unique, persistent identifier of an Azure resource."
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string",
+          "description": "A unique identifier for the resource that the record is associated with"
+        },
+        {
+          "name": "ResultCode",
+          "type": "string",
+          "description": "Result code returned by the application after handling the request."
+        },
+        {
+          "name": "SDKVersion",
+          "type": "string",
+          "description": "Version of the SDK used by the application to generate this telemetry item."
+        },
+        {
+          "name": "SessionId",
+          "type": "string",
+          "description": "Application-defined session ID."
+        },
+        {
+          "name": "Source",
+          "type": "string",
+          "description": "Friendly name of the request source, when known. Source is based on the metadata supplied by the caller."
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string",
+          "description": "The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string",
+          "description": "A unique identifier for the subscription that the record is associated with"
+        },
+        {
+          "name": "Success",
+          "type": "bool",
+          "description": "Indicates whether the application handled the request successfully."
+        },
+        {
+          "name": "SyntheticSource",
+          "type": "string",
+          "description": "Synthetic source of the operation."
+        },
+        {
+          "name": "TenantId",
+          "type": "string",
+          "description": "The Log Analytics workspace ID"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime",
+          "description": "Date and time when request processing started."
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "description": "The name of the table"
+        },
+        {
+          "name": "Url",
+          "type": "string",
+          "description": "URL of the request."
+        },
+        {
+          "name": "UserAccountId",
+          "type": "string",
+          "description": "Application-defined account associated with the user."
+        },
+        {
+          "name": "UserAuthenticatedId",
+          "type": "string",
+          "description": "Persistent string that uniquely represents each authenticated user in the application."
+        },
+        {
+          "name": "UserId",
+          "type": "string",
+          "description": "Anonymous ID of a user accessing the application."
+        }
+      ]
+    },
+    "AppServiceConsoleLogs": {
+      "source": "https://raw.githubusercontent.com/MicrosoftDocs/azure-monitor-docs/main/articles/azure-monitor/reference/tables/appserviceconsolelogs.md",
+      "learn": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/appserviceconsolelogs",
+      "attributes": {
+        "Auxiliary / Lake table support": "No",
+        "Basic table support": "No",
+        "Categories": "Azure Resources, Applications",
+        "DCR workspace transformation support": "Yes",
+        "Ingestion API support": "No",
+        "Resource types": "microsoft.web/sites",
+        "Sample Queries": "[Yes](/azure/azure-monitor/reference/queries/appserviceconsolelogs)",
+        "Solutions": "LogManagement"
+      },
+      "columns": [
+        {
+          "name": "_BilledSize",
+          "type": "real",
+          "description": "The record size in bytes"
+        },
+        {
+          "name": "Category",
+          "type": "string",
+          "description": "Log category name"
+        },
+        {
+          "name": "ContainerId",
+          "type": "string",
+          "description": "Application container id"
+        },
+        {
+          "name": "Host",
+          "type": "string",
+          "description": "Host where the application is running"
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string",
+          "description": "Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account"
+        },
+        {
+          "name": "Level",
+          "type": "string",
+          "description": "Verbosity level of log"
+        },
+        {
+          "name": "OperationName",
+          "type": "string",
+          "description": "The name of the operation represented by this event."
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string",
+          "description": "A unique identifier for the resource that the record is associated with"
+        },
+        {
+          "name": "ResultDescription",
+          "type": "string",
+          "description": "Log message description"
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string",
+          "description": "The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string",
+          "description": "A unique identifier for the subscription that the record is associated with"
+        },
+        {
+          "name": "TenantId",
+          "type": "string",
+          "description": "The Log Analytics workspace ID"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime",
+          "description": "Time when event is generated"
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "description": "The name of the table"
+        }
+      ]
+    },
+    "AppTraces": {
+      "source": "https://raw.githubusercontent.com/MicrosoftDocs/azure-monitor-docs/main/articles/azure-monitor/reference/tables/apptraces.md",
+      "learn": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/apptraces",
+      "attributes": {
+        "Auxiliary / Lake table support": "No",
+        "Basic table support": "Yes",
+        "Categories": "Applications",
+        "DCR workspace transformation support": "Yes",
+        "Ingestion API support": "No",
+        "Resource types": "microsoft.insights/components",
+        "Sample Queries": "-",
+        "Solutions": "LogManagement"
+      },
+      "columns": [
+        {
+          "name": "AppRoleInstance",
+          "type": "string",
+          "description": "Role instance of the application."
+        },
+        {
+          "name": "AppRoleName",
+          "type": "string",
+          "description": "Role name of the application."
+        },
+        {
+          "name": "AppVersion",
+          "type": "string",
+          "description": "Version of the application."
+        },
+        {
+          "name": "_BilledSize",
+          "type": "real",
+          "description": "The record size in bytes"
+        },
+        {
+          "name": "ClientBrowser",
+          "type": "string",
+          "description": "Browser running on the client device."
+        },
+        {
+          "name": "ClientCity",
+          "type": "string",
+          "description": "City where the client device is located."
+        },
+        {
+          "name": "ClientCountryOrRegion",
+          "type": "string",
+          "description": "Country or region where the client device is located."
+        },
+        {
+          "name": "ClientIP",
+          "type": "string",
+          "description": "IP address of the client device."
+        },
+        {
+          "name": "ClientModel",
+          "type": "string",
+          "description": "Model of the client device."
+        },
+        {
+          "name": "ClientOS",
+          "type": "string",
+          "description": "Operating system of the client device."
+        },
+        {
+          "name": "ClientStateOrProvince",
+          "type": "string",
+          "description": "State or province where the client device is located."
+        },
+        {
+          "name": "ClientType",
+          "type": "string",
+          "description": "Type of the client device."
+        },
+        {
+          "name": "IKey",
+          "type": "string",
+          "description": "Instrumentation key of the Azure resource."
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string",
+          "description": "Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account"
+        },
+        {
+          "name": "ItemCount",
+          "type": "int",
+          "description": "Number of telemetry items represented by a single sample item."
+        },
+        {
+          "name": "Measurements",
+          "type": "dynamic",
+          "description": "Application-defined measurements."
+        },
+        {
+          "name": "Message",
+          "type": "string",
+          "description": "Trace message."
+        },
+        {
+          "name": "OperationId",
+          "type": "string",
+          "description": "Application-defined operation ID."
+        },
+        {
+          "name": "OperationName",
+          "type": "string",
+          "description": "Application-defined name of the overall operation. The OperationName values typically match the Name values for AppRequests."
+        },
+        {
+          "name": "ParentId",
+          "type": "string",
+          "description": "ID of the parent operation."
+        },
+        {
+          "name": "Properties",
+          "type": "dynamic",
+          "description": "Application-defined properties."
+        },
+        {
+          "name": "ReferencedItemId",
+          "type": "string",
+          "description": "Id of the item with additional details about the trace."
+        },
+        {
+          "name": "ReferencedType",
+          "type": "string",
+          "description": "Name of the table with additional details about the trace."
+        },
+        {
+          "name": "ResourceGUID",
+          "type": "string",
+          "description": "Unique, persistent identifier of an Azure resource."
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string",
+          "description": "A unique identifier for the resource that the record is associated with"
+        },
+        {
+          "name": "SDKVersion",
+          "type": "string",
+          "description": "Version of the SDK used by the application to generate this telemetry item."
+        },
+        {
+          "name": "SessionId",
+          "type": "string",
+          "description": "Application-defined session ID."
+        },
+        {
+          "name": "SeverityLevel",
+          "type": "int",
+          "description": "Severity level of the trace."
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string",
+          "description": "The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string",
+          "description": "A unique identifier for the subscription that the record is associated with"
+        },
+        {
+          "name": "SyntheticSource",
+          "type": "string",
+          "description": "Synthetic source of the operation."
+        },
+        {
+          "name": "TenantId",
+          "type": "string",
+          "description": "The Log Analytics workspace ID"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime",
+          "description": "Date and time when trace was recorded."
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "description": "The name of the table"
+        },
+        {
+          "name": "UserAccountId",
+          "type": "string",
+          "description": "Application-defined account associated with the user."
+        },
+        {
+          "name": "UserAuthenticatedId",
+          "type": "string",
+          "description": "Persistent string that uniquely represents each authenticated user in the application."
+        },
+        {
+          "name": "UserId",
+          "type": "string",
+          "description": "Anonymous ID of a user accessing the application."
+        }
+      ]
+    },
+    "AzureActivity": {
+      "source": "https://raw.githubusercontent.com/MicrosoftDocs/azure-monitor-docs/main/articles/azure-monitor/reference/tables/azureactivity.md",
+      "learn": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/azureactivity",
+      "attributes": {
+        "Auxiliary / Lake table support": "No",
+        "Basic table support": "No",
+        "Categories": "Azure Resources, Audit, Security",
+        "DCR workspace transformation support": "No",
+        "Ingestion API support": "No",
+        "Resource types": "microsoft.aad/domainservices,<br>microsoft.azureadgraph/tenants,<br>microsoft.containerservice/managedclusters,<br>microsoft.apimanagement/service,<br>microsoft.appconfiguration/configurationstores,<br>microsoft.network/applicationgateways,<br>microsoft.servicenetworking/trafficcontrollers,<br>microsoft.web/sites,<br>microsoft.kubernetes/connectedclusters,<br>microsoft.toolchainorchestrator/diagnostics,<br>microsoft.attestation/attestationproviders,<br>microsoft.cache/redis,<br>microsoft.cdn/profiles,<br>microsoft.hardwaresecuritymodules/cloudhsmclusters,<br>microsoft.communication/communicationservices,<br>microsoft.documentdb/databaseaccounts,<br>microsoft.datacollaboration/workspaces,<br>microsoft.digitaltwins/digitaltwinsinstances,<br>microsoft.network/dnsresolverpolicies,<br>microsoft.eventgrid/namespaces,<br>microsoft.eventgrid/topics,<br>microsoft.eventhub/namespaces,<br>microsoft.network/azurefirewalls,<br>microsoft.dashboard/grafana,<br>microsoft.keyvault/vaults,<br>microsoft.loadtestservice/loadtests,<br>microsoft.managednetworkfabric/networkdevices,<br>microsoft.documentdb/cassandraclusters,<br>microsoft.documentdb/mongoclusters,<br>microsoft.dashboard/dashboard,<br>microsoft.networkcloud/baremetalmachines,<br>microsoft.networkcloud/clustermanagers,<br>microsoft.networkcloud/clusters,<br>microsoft.networkcloud/storageappliances,<br>microsoft.network/loadbalancers,<br>microsoft.purview/accounts,<br>microsoft.quantum/provideraccounts,<br>microsoft.quantum/workspaces,<br>microsoft.recoveryservices/vaults,<br>microsoft.relay/namespaces,<br>microsoft.servicebus/namespaces,<br>microsoft.sql/servers,<br>microsoft.networkfunction/azuretrafficcollectors,<br>microsoft.network/networkmanagers,<br>microsoft.botservice/botservices,<br>microsoft.chaos/experiments,<br>microsoft.cognitiveservices/accounts,<br>microsoft.connectedcache/cachenodes,<br>microsoft.connectedvehicle/platformaccounts,<br>microsoft.network/networkwatchers/connectionmonitors,<br>microsoft.app/managedenvironments,<br>microsoft.d365customerinsights/instances,<br>microsoft.databricks/workspaces,<br>microsoft.dbformysql/flexibleservers,<br>microsoft.dbforpostgresql/flexibleservers,<br>microsoft.devcenter/devcenters,<br>microsoft.devopsinfrastructure/pools,<br>microsoft.discovery/bookshelves,<br>microsoft.discovery/supercomputers,<br>microsoft.discovery/workspaces,<br>microsoft.durabletask/schedulers,<br>microsoft.experimentation/experimentworkspaces,<br>microsoft.hdinsight/clusters,<br>microsoft.compute/virtualmachines,<br>microsoft.logic/integrationaccounts,<br>microsoft.machinelearningservices/workspaces,<br>microsoft.machinelearningservices/registries,<br>microsoft.media/mediaservices,<br>microsoft.azureplaywrightservice/accounts,<br>microsoft.graph/tenants,<br>microsoft.networkanalytics/dataproducts,<br>microsoft.network/networkvirtualappliances,<br>microsoft.onlineexperimentation/workspaces,<br>microsoft.storage/storageaccounts,<br>microsoft.storagecache/amlfilesytems,<br>microsoft.storagemover/storagemovers,<br>microsoft.synapse/workspaces,<br>microsoft.edge/diagnostics,<br>microsoft.desktopvirtualization/hostpools,<br>microsoft.zerotrustsegmentation/segmentationmanagers,<br>default,<br>subscription,<br>resourcegroup,<br>microsoft.signalrservice/webpubsub,<br>microsoft.insights/components,<br>microsoft.desktopvirtualization/applicationgroups,<br>microsoft.desktopvirtualization/workspaces,<br>microsoft.timeseriesinsights/environments,<br>microsoft.workloadmonitor/monitors,<br>microsoft.analysisservices/servers,<br>microsoft.batch/batchaccounts,<br>microsoft.appplatform/spring,<br>microsoft.signalrservice/signalr,<br>microsoft.containerregistry/registries,<br>microsoft.kusto/clusters,<br>microsoft.blockchain/blockchainmembers,<br>microsoft.eventgrid/domains,<br>microsoft.eventgrid/partnernamespaces,<br>microsoft.eventgrid/partnertopics,<br>microsoft.eventgrid/systemtopics,<br>microsoft.conenctedvmwarevsphere/virtualmachines,<br>microsoft.azurestackhci/virtualmachines,<br>microsoft.scvmm/virtualmachines,<br>microsoft.compute/virtualmachinescalesets,<br>microsoft.hybridcontainerservice/provisionedclusters,<br>microsoft.insights/autoscalesettings,<br>microsoft.devices/iothubs,<br>microsoft.servicefabric/clusters,<br>microsoft.logic/workflows,<br>microsoft.automation/automationaccounts,<br>microsoft.datafactory/factories,<br>microsoft.datalakestore/accounts,<br>microsoft.datalakeanalytics/accounts,<br>microsoft.powerbidedicated/capacities,<br>microsoft.datashare/accounts,<br>microsoft.sql/managedinstances,<br>microsoft.sql/servers/databases,<br>microsoft.dbformysql/servers,<br>microsoft.dbforpostgresql/servers,<br>microsoft.dbforpostgresql/serversv2,<br>microsoft.dbformariadb/servers,<br>microsoft.devices/provisioningservices,<br>microsoft.network/expressroutecircuits,<br>microsoft.network/frontdoors,<br>microsoft.network/networkinterfaces,<br>microsoft.network/networksecuritygroups,<br>microsoft.network/publicipaddresses,<br>microsoft.network/trafficmanagerprofiles,<br>microsoft.network/virtualnetworkgateways,<br>microsoft.network/vpngateways,<br>microsoft.network/virtualnetworks,<br>microsoft.search/searchservices,<br>microsoft.streamanalytics/streamingjobs,<br>microsoft.network/bastionhosts,<br>microsoft.healthcareapis/services",
+        "Sample Queries": "[Yes](/azure/azure-monitor/reference/queries/azureactivity)",
+        "Solutions": "LogManagement"
+      },
+      "columns": [
+        {
+          "name": "ActivityStatus",
+          "type": "string"
+        },
+        {
+          "name": "ActivityStatusValue",
+          "type": "string",
+          "description": "Status of the operation in display-friendly format. Common values include Started, In Progress, Succeeded, Failed, Active, Resolved."
+        },
+        {
+          "name": "ActivitySubstatus",
+          "type": "string"
+        },
+        {
+          "name": "ActivitySubstatusValue",
+          "type": "string",
+          "description": "Substatus of the operation in display-friendly format. E.g. OK (HTTP Status Code: 200)."
+        },
+        {
+          "name": "Authorization",
+          "type": "string",
+          "description": "Blob of RBAC properties of the event. Usually includes the \"action\", \"role\" and \"scope\" properties. Stored as string. The use of Authorization_d should be preferred going forward."
+        },
+        {
+          "name": "Authorization_d",
+          "type": "dynamic",
+          "description": "Blob of RBAC properties of the event. Usually includes the \"action\", \"role\" and \"scope\" properties. Stored as dynamic column."
+        },
+        {
+          "name": "_BilledSize",
+          "type": "real",
+          "description": "The record size in bytes"
+        },
+        {
+          "name": "Caller",
+          "type": "string",
+          "description": "GUID of the caller."
+        },
+        {
+          "name": "CallerIpAddress",
+          "type": "string",
+          "description": "IP address of the user who has performed the operation UPN claim or SPN claim based on availability."
+        },
+        {
+          "name": "Category",
+          "type": "string"
+        },
+        {
+          "name": "CategoryValue",
+          "type": "string",
+          "description": "Category of the activity log e.g. Administrative, Policy, Security."
+        },
+        {
+          "name": "Claims",
+          "type": "string",
+          "description": "The JWT token used by Active Directory to authenticate the user or application to perform this operation in Resource Manager. The use of claims_d should be preferred going forward."
+        },
+        {
+          "name": "Claims_d",
+          "type": "dynamic",
+          "description": "The JWT token used by Active Directory to authenticate the user or application to perform this operation in Resource Manager."
+        },
+        {
+          "name": "CorrelationId",
+          "type": "string",
+          "description": "Usually a GUID in the string format. Events that share a correlationId belong to the same uber action."
+        },
+        {
+          "name": "EventDataId",
+          "type": "string",
+          "description": "Unique identifier of an event."
+        },
+        {
+          "name": "EventSubmissionTimestamp",
+          "type": "datetime",
+          "description": "Timestamp when the event became available for querying."
+        },
+        {
+          "name": "Hierarchy",
+          "type": "string",
+          "description": "Management group hierarchy of the management group or subscription that event belongs to."
+        },
+        {
+          "name": "HTTPRequest",
+          "type": "string",
+          "description": "Blob describing the Http Request. Usually includes the \"clientRequestId\", \"clientIpAddress\" and \"method\" (HTTP method. For example, PUT)."
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string",
+          "description": "Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account"
+        },
+        {
+          "name": "Level",
+          "type": "string",
+          "description": "Level of the event. One of the following values: Critical, Error, Warning, Informational and Verbose."
+        },
+        {
+          "name": "OperationId",
+          "type": "string",
+          "description": "GUID of the operation"
+        },
+        {
+          "name": "OperationName",
+          "type": "string"
+        },
+        {
+          "name": "OperationNameValue",
+          "type": "string",
+          "description": "Identifier of the operation e.g. Microsoft.Storage/storageAccounts/listAccountSas/action."
+        },
+        {
+          "name": "Properties",
+          "type": "string",
+          "description": "Set of \\<Key Value\\> pairs (i.e. Dictionary) describing the details of the event. Stored as string. Usage of Properties_d is recommended instead."
+        },
+        {
+          "name": "Properties_d",
+          "type": "dynamic",
+          "description": "Set of \\<Key Value\\> pairs (i.e. Dictionary) describing the details of the event. Stored as dynamic column."
+        },
+        {
+          "name": "Resource",
+          "type": "string"
+        },
+        {
+          "name": "ResourceGroup",
+          "type": "string",
+          "description": "Resource group name of the impacted resource."
+        },
+        {
+          "name": "ResourceId",
+          "type": "string"
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string",
+          "description": "A unique identifier for the resource that the record is associated with"
+        },
+        {
+          "name": "ResourceProvider",
+          "type": "string"
+        },
+        {
+          "name": "ResourceProviderValue",
+          "type": "string",
+          "description": "Id of the resource provider for the impacted resource - e.g. Microsoft.Storage."
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string",
+          "description": "The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics"
+        },
+        {
+          "name": "SubscriptionId",
+          "type": "string",
+          "description": "Subscription ID of the impacted resource."
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string",
+          "description": "A unique identifier for the subscription that the record is associated with"
+        },
+        {
+          "name": "TenantId",
+          "type": "string",
+          "description": "The Log Analytics workspace ID"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime",
+          "description": "Timestamp when the event was generated by the Azure service processing the request corresponding the event."
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "description": "The name of the table"
+        }
+      ]
+    },
+    "ContainerAppConsoleLogs": {
+      "source": "https://raw.githubusercontent.com/MicrosoftDocs/azure-monitor-docs/main/articles/azure-monitor/reference/tables/containerappconsolelogs.md",
+      "learn": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/containerappconsolelogs",
+      "attributes": {
+        "Auxiliary / Lake table support": "Yes",
+        "Basic table support": "Yes",
+        "Categories": "Audit, Azure Resources",
+        "DCR workspace transformation support": "Yes",
+        "Ingestion API support": "No",
+        "Resource types": "microsoft.app/managedenvironments",
+        "Sample Queries": "-",
+        "Solutions": "LogManagement"
+      },
+      "columns": [
+        {
+          "name": "_BilledSize",
+          "type": "real",
+          "description": "The record size in bytes"
+        },
+        {
+          "name": "ContainerAppName",
+          "type": "string",
+          "description": "The name of the Container App generating this log."
+        },
+        {
+          "name": "ContainerGroupId",
+          "type": "string",
+          "description": "The ID of the container's pod (Container App replica) generating this log."
+        },
+        {
+          "name": "ContainerGroupName",
+          "type": "string",
+          "description": "The name of the container's pod (Container App replica) generating this log."
+        },
+        {
+          "name": "ContainerId",
+          "type": "string",
+          "description": "The ID of the Container App generating this log."
+        },
+        {
+          "name": "ContainerImage",
+          "type": "string",
+          "description": "The image used in the container instance that generated this log."
+        },
+        {
+          "name": "ContainerName",
+          "type": "string",
+          "description": "The name of the container generating this log."
+        },
+        {
+          "name": "EnvironmentName",
+          "type": "string",
+          "description": "The name of the Container App Environment generating this log."
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string",
+          "description": "Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account"
+        },
+        {
+          "name": "JobName",
+          "type": "string",
+          "description": "The name of the kubernetes job running inside a managed AKS environment generating this log."
+        },
+        {
+          "name": "Location",
+          "type": "string",
+          "description": "The location of the Container App generating this log."
+        },
+        {
+          "name": "Log",
+          "type": "string",
+          "description": "The log generated by the user's Container App."
+        },
+        {
+          "name": "OperationName",
+          "type": "string",
+          "description": "The name of the operation generating this log."
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string",
+          "description": "A unique identifier for the resource that the record is associated with"
+        },
+        {
+          "name": "RevisionName",
+          "type": "string",
+          "description": "The name of the revision generating this log."
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string",
+          "description": "The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics"
+        },
+        {
+          "name": "Stream",
+          "type": "string",
+          "description": "The stream where the log was emitted."
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string",
+          "description": "A unique identifier for the subscription that the record is associated with"
+        },
+        {
+          "name": "TenantId",
+          "type": "string",
+          "description": "The Log Analytics workspace ID"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime",
+          "description": "Time (UTC) when the log was generated."
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "description": "The name of the table"
+        }
+      ]
+    },
+    "ContainerAppSystemLogs": {
+      "source": "https://raw.githubusercontent.com/MicrosoftDocs/azure-monitor-docs/main/articles/azure-monitor/reference/tables/containerappsystemlogs.md",
+      "learn": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/containerappsystemlogs",
+      "attributes": {
+        "Auxiliary / Lake table support": "No",
+        "Basic table support": "No",
+        "Categories": "Audit, Azure Resources",
+        "DCR workspace transformation support": "Yes",
+        "Ingestion API support": "No",
+        "Resource types": "microsoft.app/managedenvironments",
+        "Sample Queries": "-",
+        "Solutions": "LogManagement"
+      },
+      "columns": [
+        {
+          "name": "_BilledSize",
+          "type": "real",
+          "description": "The record size in bytes"
+        },
+        {
+          "name": "ComponentName",
+          "type": "string",
+          "description": "The name of component name."
+        },
+        {
+          "name": "ComponentType",
+          "type": "string",
+          "description": "The type of component such as SpringCloudConfig, SpringCloudEureka, etc."
+        },
+        {
+          "name": "ContainerAppName",
+          "type": "string",
+          "description": "The name of Container App generating this log."
+        },
+        {
+          "name": "ContainerName",
+          "type": "string",
+          "description": "The name of the container generating this log."
+        },
+        {
+          "name": "Count",
+          "type": "int",
+          "description": "How many times this log has been seen."
+        },
+        {
+          "name": "EnvironmentName",
+          "type": "string",
+          "description": "The name of the Container App Environment generating this log."
+        },
+        {
+          "name": "EventSource",
+          "type": "string",
+          "description": "The name of project generating this log. This includes but is not limited to systems components in the Container App Environments or open source integrations such as Keda or Dapr."
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string",
+          "description": "Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account"
+        },
+        {
+          "name": "JobName",
+          "type": "string",
+          "description": "The name of the Job generating this log."
+        },
+        {
+          "name": "Location",
+          "type": "string",
+          "description": "The location of the Container App generating this log."
+        },
+        {
+          "name": "Log",
+          "type": "string",
+          "description": "The log generated by the Container App Environment."
+        },
+        {
+          "name": "OperationName",
+          "type": "string",
+          "description": "The name of the operation generating this log."
+        },
+        {
+          "name": "Reason",
+          "type": "string",
+          "description": "The reason why this event was generated."
+        },
+        {
+          "name": "ReplicaName",
+          "type": "string",
+          "description": "The name of Container App replica generating this log."
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string",
+          "description": "A unique identifier for the resource that the record is associated with"
+        },
+        {
+          "name": "RevisionName",
+          "type": "string",
+          "description": "The name of the revision generating this log."
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string",
+          "description": "The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string",
+          "description": "A unique identifier for the subscription that the record is associated with"
+        },
+        {
+          "name": "TenantId",
+          "type": "string",
+          "description": "The Log Analytics workspace ID"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime",
+          "description": "Time (UTC) when the log was generated."
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "description": "For events emitted by the Container App Environment. Type indicates the severity level of the event."
+        }
+      ]
+    },
+    "ContainerLogV2": {
+      "source": "https://raw.githubusercontent.com/MicrosoftDocs/azure-monitor-docs/main/articles/azure-monitor/reference/tables/containerlogv2.md",
+      "learn": "https://learn.microsoft.com/azure/azure-monitor/reference/tables/containerlogv2",
+      "attributes": {
+        "Auxiliary / Lake table support": "No",
+        "Basic table support": "Yes",
+        "Categories": "Containers",
+        "DCR workspace transformation support": "Yes",
+        "Ingestion API support": "No",
+        "Resource types": "microsoft.containerservice/managedclusters,<br>microsoft.kubernetes/connectedclusters,<br>microsoft.hybridcontainerservice/provisionedclusters",
+        "Sample Queries": "[Yes](/azure/azure-monitor/reference/queries/containerlogv2)",
+        "Solutions": "AzureResources, ContainerInsights"
+      },
+      "columns": [
+        {
+          "name": "_BilledSize",
+          "type": "real",
+          "description": "The record size in bytes"
+        },
+        {
+          "name": "Computer",
+          "type": "string",
+          "description": "Name of the Computer/Node generating the log."
+        },
+        {
+          "name": "ContainerId",
+          "type": "string",
+          "description": "Container ID of the log source as seen by the Container engine."
+        },
+        {
+          "name": "ContainerName",
+          "type": "string",
+          "description": "Name of the Container generating the log."
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string",
+          "description": "Specifies whether ingesting the data is billable. When _IsBillable is `false` ingestion isn't billed to your Azure account"
+        },
+        {
+          "name": "KubernetesMetadata",
+          "type": "dynamic",
+          "description": "Kubernetes Metadata including podUid, podLabels, podAnnotations and container image details, etc."
+        },
+        {
+          "name": "LogLevel",
+          "type": "string",
+          "description": "Categorize logs based on importance and severity. Possible values: CRITICAL, ERROR, WARNING, INFO, DEBUG, TRACE, UNKNOWN."
+        },
+        {
+          "name": "LogMessage",
+          "type": "dynamic",
+          "description": "Log message from stdout or stderr. Being a dynamic field, json log messages can be queried without parse_json."
+        },
+        {
+          "name": "LogSource",
+          "type": "string",
+          "description": "Source of the Log message. Possible vlaues are stdout or stderr."
+        },
+        {
+          "name": "PodName",
+          "type": "string",
+          "description": "Kubernetes Pod name for the Container generating the log."
+        },
+        {
+          "name": "PodNamespace",
+          "type": "string",
+          "description": "Kubernetes Namespace for the container's pod."
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string",
+          "description": "A unique identifier for the resource that the record is associated with"
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string",
+          "description": "The type of agent the event was collected by. For example, `OpsManager` for Windows agent, either direct connect or Operations Manager, `Linux` for all Linux agents, or `Azure` for Azure Diagnostics"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string",
+          "description": "A unique identifier for the subscription that the record is associated with"
+        },
+        {
+          "name": "TenantId",
+          "type": "string",
+          "description": "The Log Analytics workspace ID"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime",
+          "description": "The timestamp (UTC) of when the log was generated."
+        },
+        {
+          "name": "Type",
+          "type": "string",
+          "description": "The name of the table"
+        }
+      ]
+    }
+  }
+}

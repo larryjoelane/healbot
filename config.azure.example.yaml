@@ -83,10 +83,12 @@ fix:
 poller:
   enabled: false
   every: 1m
+  # Query API timespan. The ago() filter in kql is a second window; keep them equal.
   lookback: 15m
+  # Workspace table names. Classic names (exceptions, timestamp, problemId) fail
+  # against a Log Analytics workspace. See docs/log-analytics.md.
   kql: |
-    exceptions
-    | where timestamp > ago(15m)
-    | extend ResourceId = tostring(customDimensions["ResourceId"])
-    | project timestamp, problemId, outerMessage, operation_Name, ResourceId, details
+    AppExceptions
+    | where TimeGenerated > ago(15m)
+    | project TimeGenerated, ProblemId, OuterMessage, OperationName, ResourceId=_ResourceId, Details
     | take 200

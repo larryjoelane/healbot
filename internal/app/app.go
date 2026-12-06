@@ -144,10 +144,12 @@ func Build(cfg config.Config) (*App, error) {
 	var poller *pipeline.Poller
 	if cfg.Poller.Enabled {
 		poller = &pipeline.Poller{
-			Every: config.Duration(cfg.Poller.Every, time.Minute),
-			KQL:   cfg.Poller.KQL,
-			RT:    rt,
-			Pipe:  pipe,
+			Every:    config.Duration(cfg.Poller.Every, time.Minute),
+			Lookback: config.Duration(cfg.Poller.Lookback, platform.DefaultQueryLookback),
+			KQL:      cfg.Poller.KQL,
+			RT:       rt,
+			Pipe:     pipe,
+			Audit:    log,
 		}
 	}
 	a := &App{
@@ -156,7 +158,7 @@ func Build(cfg config.Config) (*App, error) {
 	}
 	a.Handler = api.New(api.Deps{
 		Config: cfg, Store: st, Audit: log, Gate: gate, Pipe: pipe,
-		Pulls: mem, Fake: fk, Pool: pool,
+		Pulls: mem, Fake: fk, Pool: pool, Poller: poller,
 	}).Handler()
 	return a, nil
 }

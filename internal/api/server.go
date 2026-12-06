@@ -35,6 +35,7 @@ type Deps struct {
 	Pulls  *fix.Memory
 	Fake   *fake.Runtime
 	Pool   *ingest.Pool
+	Poller *pipeline.Poller
 }
 
 // Server serves JSON and the console.
@@ -201,10 +202,17 @@ func (s *Server) status(w http.ResponseWriter, _ *http.Request) {
 }
 
 func (s *Server) statusBody() map[string]any {
+	poller := map[string]any{"enabled": s.Config.Poller.Enabled}
+	if s.Poller != nil {
+		if err := s.Poller.LastError(); err != nil {
+			poller["last_error"] = err.Error()
+		}
+	}
 	return map[string]any{
 		"mode":    s.Config.Mode,
 		"dry_run": s.Config.GlobalDryRun(),
 		"killed":  s.Gate.Killed(),
+		"poller":  poller,
 	}
 }
 

@@ -1,0 +1,83 @@
+{
+  "tables": [
+    {
+      "name": "PrimaryResult",
+      "columns": [
+        {
+          "name": "_BilledSize",
+          "type": "real"
+        },
+        {
+          "name": "Category",
+          "type": "string"
+        },
+        {
+          "name": "ContainerId",
+          "type": "string"
+        },
+        {
+          "name": "Host",
+          "type": "string"
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string"
+        },
+        {
+          "name": "Level",
+          "type": "string"
+        },
+        {
+          "name": "OperationName",
+          "type": "string"
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string"
+        },
+        {
+          "name": "ResultDescription",
+          "type": "string"
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string"
+        },
+        {
+          "name": "TenantId",
+          "type": "string"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime"
+        },
+        {
+          "name": "Type",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        [
+          1.5,
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          "POST /v1/orders",
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-rg/providers/microsoft.insights/components/example-ai",
+          "Object reference not set to an instance of an object.",
+          "example",
+          "example",
+          "example",
+          "2026-11-13T14:02:01.123Z",
+          "AppServiceConsoleLogs"
+        ]
+      ]
+    }
+  ]
+}

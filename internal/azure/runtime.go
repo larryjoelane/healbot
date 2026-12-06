@@ -5,6 +5,7 @@ package azure
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"strings"
@@ -355,12 +356,17 @@ func (r *Runtime) Health(ctx context.Context, resourceID string) (model.HealthSt
 }
 
 // QuerySignals runs a KQL query and maps rows into signals.
-func (r *Runtime) QuerySignals(ctx context.Context, kql string) ([]model.Signal, error) {
+// lookback is the Log Analytics Query API timespan, taken from poller.lookback.
+// The ago() filter inside kql is a second window and is not rewritten.
+func (r *Runtime) QuerySignals(ctx context.Context, kql string, lookback time.Duration) ([]model.Signal, error) {
 	if r.logs == nil || r.workspace == "" {
 		return nil, errors.New("log analytics workspace is not configured")
 	}
+	if lookback <= 0 {
+		lookback = platform.DefaultQueryLookback
+	}
 	end := time.Now().UTC()
-	start := end.Add(-15 * time.Minute)
+	start := end.Add(-lookback)
 	resp, err := r.logs.QueryWorkspace(ctx, r.workspace, azlogs.QueryBody{
 		Query:    &kql,
 		Timespan: to.Ptr(azlogs.NewTimeInterval(start, end)),
@@ -381,7 +387,10 @@ func (r *Runtime) QuerySignals(ctx context.Context, kql string) ([]model.Signal,
 			sig.ExceptionType = cell(row, idx, "problemid", "exceptiontype", "type")
 			sig.Message = cell(row, idx, "outermessage", "innermostmessage", "message")
 			sig.Operation = cell(row, idx, "operation_name", "operationname")
-			sig.ResourceID = cell(row, idx, "resourceid")
+			// ResourceId is the project alias. _ResourceId is the workspace column
+			// when the query does not alias it. AzureActivity has both; the alias
+			// or the activity's ResourceId wins.
+			sig.ResourceID = cell(row, idx, "resourceid", "_resourceid")
 			sig.StackTrace = cell(row, idx, "details", "stack")
 			if ts := cell(row, idx, "timestamp", "timegenerated"); ts != "" {
 				if t, err := time.Parse(time.RFC3339Nano, ts); err == nil {
@@ -434,9 +443,26 @@ func cell(row azlogs.Row, idx map[string]int, names ...string) string {
 		if !ok || i >= len(row) || row[i] == nil {
 			continue
 		}
-		return strings.TrimSpace(fmt.Sprint(row[i]))
+		return formatCell(row[i])
 	}
 	return ""
+}
+
+// formatCell renders a Log Analytics cell. dynamic columns arrive as maps and
+// slices; fmt.Sprint would turn those into Go's map[k:v] text.
+func formatCell(v any) string {
+	switch x := v.(type) {
+	case nil:
+		return ""
+	case string:
+		return strings.TrimSpace(x)
+	case map[string]any, []any:
+		b, err := json.Marshal(v)
+		if err == nil {
+			return string(b)
+		}
+	}
+	return strings.TrimSpace(fmt.Sprint(v))
 }
 
 func deref(p *string) string {

@@ -317,6 +317,7 @@ const (
 	AuditSuppressed          = "incident.suppressed"
 	AuditAutomationBlocked   = "automation.blocked"
 	AuditAuditSaturated      = "audit.saturated"
+	AuditPollerFailed        = "poller.failed"
 )
 
 // Known Azure resource type strings.
