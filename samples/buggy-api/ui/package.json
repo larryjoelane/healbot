@@ -1,0 +1,9 @@
+{
+  "name": "buggy-ui",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Minimal page that calls the buggy-api sample.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

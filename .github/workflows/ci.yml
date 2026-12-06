@@ -63,3 +63,22 @@ jobs:
             tflint --init --chdir="$dir"
             tflint --chdir="$dir"
           done
+
+  buggy-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Build
+        run: dotnet build samples/buggy-api/BuggyApi.sln --configuration Release
+      - name: Test
+        run: dotnet test samples/buggy-api/BuggyApi.sln --configuration Release --no-build
+      - name: Shellcheck
+        run: |
+          if ! command -v shellcheck >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y shellcheck
+          fi
+          shellcheck samples/buggy-api/deploy.sh samples/buggy-api/scripts/trigger-bugs.sh
