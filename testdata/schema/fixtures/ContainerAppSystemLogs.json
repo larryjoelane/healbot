@@ -1,0 +1,123 @@
+{
+  "tables": [
+    {
+      "name": "PrimaryResult",
+      "columns": [
+        {
+          "name": "_BilledSize",
+          "type": "real"
+        },
+        {
+          "name": "ComponentName",
+          "type": "string"
+        },
+        {
+          "name": "ComponentType",
+          "type": "string"
+        },
+        {
+          "name": "ContainerAppName",
+          "type": "string"
+        },
+        {
+          "name": "ContainerName",
+          "type": "string"
+        },
+        {
+          "name": "Count",
+          "type": "int"
+        },
+        {
+          "name": "EnvironmentName",
+          "type": "string"
+        },
+        {
+          "name": "EventSource",
+          "type": "string"
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string"
+        },
+        {
+          "name": "JobName",
+          "type": "string"
+        },
+        {
+          "name": "Location",
+          "type": "string"
+        },
+        {
+          "name": "Log",
+          "type": "string"
+        },
+        {
+          "name": "OperationName",
+          "type": "string"
+        },
+        {
+          "name": "Reason",
+          "type": "string"
+        },
+        {
+          "name": "ReplicaName",
+          "type": "string"
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string"
+        },
+        {
+          "name": "RevisionName",
+          "type": "string"
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string"
+        },
+        {
+          "name": "TenantId",
+          "type": "string"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime"
+        },
+        {
+          "name": "Type",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        [
+          1.5,
+          "example",
+          "example",
+          "example",
+          "example",
+          1,
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          "Object reference not set to an instance of an object.",
+          "POST /v1/orders",
+          "example",
+          "example",
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-rg/providers/microsoft.insights/components/example-ai",
+          "example",
+          "example",
+          "example",
+          "example",
+          "2026-11-13T14:02:01.123Z",
+          "ContainerAppSystemLogs"
+        ]
+      ]
+    }
+  ]
+}

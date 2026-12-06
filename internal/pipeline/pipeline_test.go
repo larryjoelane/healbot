@@ -7,12 +7,19 @@ import (
 	"testing"
 	"time"
 
+	"bytes"
+	"errors"
+	"io"
+	"log/slog"
+	"sync"
+
 	"github.com/larryjoelane/healbot/internal/audit"
 	"github.com/larryjoelane/healbot/internal/config"
 	"github.com/larryjoelane/healbot/internal/diagnose"
 	"github.com/larryjoelane/healbot/internal/fix"
 	"github.com/larryjoelane/healbot/internal/model"
 	"github.com/larryjoelane/healbot/internal/notify"
+	"github.com/larryjoelane/healbot/internal/platform"
 	"github.com/larryjoelane/healbot/internal/platform/fake"
 	"github.com/larryjoelane/healbot/internal/policy"
 	"github.com/larryjoelane/healbot/internal/remediate"
@@ -73,12 +80,130 @@ func TestDemoFlowTier1DryRunTier3(t *testing.T) {
 func TestPollerFeedsPipeline(t *testing.T) {
 	p, rt, _, _ := testPipe(t, false)
 	rt.Signals = []model.Signal{*exampleSignal()}
-	n, err := (&Poller{KQL: "exceptions | take 10", RT: rt, Pipe: p}).Once(context.Background())
+	n, err := (&Poller{KQL: config.DefaultPollerKQL, RT: rt, Pipe: p}).Once(context.Background())
 	if err != nil || n != 1 {
 		t.Fatalf("n=%d err=%v", n, err)
 	}
+	if rt.LastLookback != platform.DefaultQueryLookback {
+		t.Fatalf("lookback %s", rt.LastLookback)
+	}
 	if got := p.Store.List(); len(got) != 1 || got[0].Status != model.StatusPROpened {
 		t.Fatalf("%+v", got)
+	}
+}
+
+type failQuery struct {
+	*fake.Runtime
+	err    error
+	called chan struct{}
+	once   sync.Once
+}
+
+func (f *failQuery) QuerySignals(context.Context, string, time.Duration) ([]model.Signal, error) {
+	f.once.Do(func() { close(f.called) })
+	return nil, f.err
+}
+
+func TestPollerOnceRecordsQueryError(t *testing.T) {
+	p, rt, _, log := testPipe(t, false)
+	rt.QueryErr = errors.New("failed to resolve table 'exceptions'")
+	var buf bytes.Buffer
+	poller := &Poller{
+		KQL:      "exceptions | take 1",
+		Lookback: 30 * time.Minute,
+		RT:       rt,
+		Pipe:     p,
+		Audit:    log,
+		Logger:   slog.New(slog.NewTextHandler(&buf, nil)),
+	}
+	n, err := poller.Once(context.Background())
+	if err == nil || n != 0 || !strings.Contains(err.Error(), "exceptions") {
+		t.Fatalf("n=%d err=%v", n, err)
+	}
+	if poller.LastError() == nil || poller.LastError().Error() != err.Error() {
+		t.Fatal(poller.LastError())
+	}
+	if rt.LastLookback != 30*time.Minute {
+		t.Fatalf("lookback %s", rt.LastLookback)
+	}
+	if !strings.Contains(buf.String(), "log analytics poll failed") || !strings.Contains(buf.String(), "exceptions") {
+		t.Fatalf("log %q", buf.String())
+	}
+	found := false
+	for _, e := range log.List(0) {
+		if e.Kind == model.AuditPollerFailed && strings.Contains(e.Message, "exceptions") {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("audit %+v", log.List(0))
+	}
+	if _, err := poller.Once(context.Background()); err == nil {
+		t.Fatal("expected the same query error")
+	}
+	nFailed := 0
+	for _, e := range log.List(0) {
+		if e.Kind == model.AuditPollerFailed {
+			nFailed++
+		}
+	}
+	if nFailed != 1 {
+		t.Fatalf("repeated poll audited %d failures", nFailed)
+	}
+	rt.QueryErr = nil
+	if _, err := poller.Once(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if poller.LastError() != nil {
+		t.Fatal(poller.LastError())
+	}
+}
+
+func TestPollerRunKeepsGoingAfterQueryError(t *testing.T) {
+	p, rt, _, _ := testPipe(t, false)
+	queryErr := errors.New("failed to resolve table 'exceptions'")
+	fail := &failQuery{Runtime: rt, err: queryErr, called: make(chan struct{})}
+	poller := &Poller{
+		Every:  time.Hour,
+		KQL:    "exceptions | take 1",
+		RT:     fail,
+		Pipe:   p,
+		Logger: slog.New(slog.NewTextHandler(io.Discard, nil)),
+	}
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	done := make(chan struct{})
+	go func() {
+		poller.Run(ctx)
+		close(done)
+	}()
+	select {
+	case <-fail.called:
+	case <-time.After(2 * time.Second):
+		t.Fatal("poller did not query")
+	}
+	deadline := time.Now().Add(2 * time.Second)
+	for poller.LastError() == nil {
+		select {
+		case <-done:
+			t.Fatal("poller stopped after a query error")
+		default:
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("last error was not recorded")
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+	select {
+	case <-done:
+		t.Fatal("poller stopped after a query error")
+	default:
+	}
+	cancel()
+	select {
+	case <-done:
+	case <-time.After(2 * time.Second):
+		t.Fatal("poller did not return after cancel")
 	}
 }
 

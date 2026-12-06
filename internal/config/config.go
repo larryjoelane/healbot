@@ -220,6 +220,16 @@ type AzDORepo struct {
 	BaseURL  string `yaml:"base_url"`
 }
 
+// DefaultPollerKQL is the workspace query for recent exceptions.
+// Classic Application Insights names (exceptions, timestamp, problemId,
+// customDimensions) do not resolve in a Log Analytics workspace.
+// ResourceId is an alias of _ResourceId. On AppExceptions that column is the
+// Application Insights component, not the App Service or Container App.
+const DefaultPollerKQL = `AppExceptions
+| where TimeGenerated > ago(15m)
+| project TimeGenerated, ProblemId, OuterMessage, OperationName, ResourceId=_ResourceId, Details
+| take 200`
+
 // Poller optionally runs a Log Analytics query on an interval.
 type Poller struct {
 	Enabled  bool   `yaml:"enabled"`
@@ -328,11 +338,7 @@ func Demo() Config {
 			Enabled:  false,
 			Every:    "1m",
 			Lookback: "15m",
-			KQL: `exceptions
-| where timestamp > ago(15m)
-| extend ResourceId = tostring(customDimensions["ResourceId"])
-| project timestamp, problemId, outerMessage, operation_Name, ResourceId, details
-| take 200`,
+			KQL:      DefaultPollerKQL,
 		},
 	}
 	cfg.applyDefaults()

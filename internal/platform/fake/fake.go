@@ -13,14 +13,17 @@ import (
 
 // Runtime records the mutations it would have performed.
 type Runtime struct {
-	mu          sync.Mutex
-	Calls       []platform.Call
-	Deployments map[string][]model.Deployment
-	Status      model.HealthStatus
-	HealthErr   error
-	Signals     []model.Signal
-	Fail        map[string]error
-	Now         func() time.Time
+	mu           sync.Mutex
+	Calls        []platform.Call
+	Deployments  map[string][]model.Deployment
+	Status       model.HealthStatus
+	HealthErr    error
+	Signals      []model.Signal
+	Fail         map[string]error
+	QueryErr     error
+	LastKQL      string
+	LastLookback time.Duration
+	Now          func() time.Time
 }
 
 // New returns a runtime whose default health is unhealthy, so a live action
@@ -98,9 +101,14 @@ func (r *Runtime) Health(_ context.Context, _ string) (model.HealthStatus, error
 	return r.Status, r.HealthErr
 }
 
-func (r *Runtime) QuerySignals(_ context.Context, _ string) ([]model.Signal, error) {
+func (r *Runtime) QuerySignals(_ context.Context, kql string, lookback time.Duration) ([]model.Signal, error) {
 	r.mu.Lock()
 	defer r.mu.Unlock()
+	r.LastKQL = kql
+	r.LastLookback = lookback
+	if r.QueryErr != nil {
+		return nil, r.QueryErr
+	}
 	return append([]model.Signal(nil), r.Signals...), nil
 }
 

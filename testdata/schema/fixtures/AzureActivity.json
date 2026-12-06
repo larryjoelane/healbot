@@ -1,0 +1,204 @@
+{
+  "tables": [
+    {
+      "name": "PrimaryResult",
+      "columns": [
+        {
+          "name": "ActivityStatus",
+          "type": "string"
+        },
+        {
+          "name": "ActivityStatusValue",
+          "type": "string"
+        },
+        {
+          "name": "ActivitySubstatus",
+          "type": "string"
+        },
+        {
+          "name": "ActivitySubstatusValue",
+          "type": "string"
+        },
+        {
+          "name": "Authorization",
+          "type": "string"
+        },
+        {
+          "name": "Authorization_d",
+          "type": "dynamic"
+        },
+        {
+          "name": "_BilledSize",
+          "type": "real"
+        },
+        {
+          "name": "Caller",
+          "type": "string"
+        },
+        {
+          "name": "CallerIpAddress",
+          "type": "string"
+        },
+        {
+          "name": "Category",
+          "type": "string"
+        },
+        {
+          "name": "CategoryValue",
+          "type": "string"
+        },
+        {
+          "name": "Claims",
+          "type": "string"
+        },
+        {
+          "name": "Claims_d",
+          "type": "dynamic"
+        },
+        {
+          "name": "CorrelationId",
+          "type": "string"
+        },
+        {
+          "name": "EventDataId",
+          "type": "string"
+        },
+        {
+          "name": "EventSubmissionTimestamp",
+          "type": "datetime"
+        },
+        {
+          "name": "Hierarchy",
+          "type": "string"
+        },
+        {
+          "name": "HTTPRequest",
+          "type": "string"
+        },
+        {
+          "name": "_IsBillable",
+          "type": "string"
+        },
+        {
+          "name": "Level",
+          "type": "string"
+        },
+        {
+          "name": "OperationId",
+          "type": "string"
+        },
+        {
+          "name": "OperationName",
+          "type": "string"
+        },
+        {
+          "name": "OperationNameValue",
+          "type": "string"
+        },
+        {
+          "name": "Properties",
+          "type": "string"
+        },
+        {
+          "name": "Properties_d",
+          "type": "dynamic"
+        },
+        {
+          "name": "Resource",
+          "type": "string"
+        },
+        {
+          "name": "ResourceGroup",
+          "type": "string"
+        },
+        {
+          "name": "ResourceId",
+          "type": "string"
+        },
+        {
+          "name": "_ResourceId",
+          "type": "string"
+        },
+        {
+          "name": "ResourceProvider",
+          "type": "string"
+        },
+        {
+          "name": "ResourceProviderValue",
+          "type": "string"
+        },
+        {
+          "name": "SourceSystem",
+          "type": "string"
+        },
+        {
+          "name": "SubscriptionId",
+          "type": "string"
+        },
+        {
+          "name": "_SubscriptionId",
+          "type": "string"
+        },
+        {
+          "name": "TenantId",
+          "type": "string"
+        },
+        {
+          "name": "TimeGenerated",
+          "type": "datetime"
+        },
+        {
+          "name": "Type",
+          "type": "string"
+        }
+      ],
+      "rows": [
+        [
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          {
+            "source": "healbot-fixture"
+          },
+          1.5,
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          {
+            "source": "healbot-fixture"
+          },
+          "example",
+          "example",
+          "2026-11-13T14:02:01.123Z",
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          "POST /v1/orders",
+          "example",
+          "example",
+          {
+            "source": "healbot-fixture"
+          },
+          "example",
+          "example",
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-rg/providers/Microsoft.Web/sites/example-api",
+          "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/example-rg/providers/microsoft.insights/components/example-ai",
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          "example",
+          "2026-11-13T14:02:01.123Z",
+          "AzureActivity"
+        ]
+      ]
+    }
+  ]
+}

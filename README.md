@@ -77,7 +77,7 @@ Unknown resources are capped at tier 1. Global `dry_run: true` cannot be overrid
 
 - `POST /v1/ingest/monitor` accepts the [Azure Monitor common alert schema](https://learn.microsoft.com/azure/azure-monitor/alerts/alerts-common-schema). Add `?sync=1` to wait for the decision. Otherwise the handler returns 202, or 429 when the diagnose queue is full.
 - `POST /v1/ingest/logs` accepts NDJSON or the pipe format below. The scanner stops reading when the worker queue is full.
-- An optional poller runs the KQL in `poller.kql` against the workspace.
+- An optional poller runs the KQL in `poller.kql` against the workspace. The shipped query uses workspace names (`AppExceptions`, `TimeGenerated`). Classic Application Insights names do not resolve there. `go test` checks those queries against the published table schema, with no Azure credentials. See [docs/log-analytics.md](docs/log-analytics.md).
 
 Pipe format, one error per line:
 
@@ -131,7 +131,7 @@ go test -race ./...
 go test -bench=. -benchtime=50ms -run='^$' ./internal/ingest ./internal/group ./internal/store
 ```
 
-CI runs the same steps plus `golangci-lint` and a gitleaks secret scan. The Azure SDK calls are tested against an in-process HTTP transport, not a live subscription.
+CI runs the same steps plus `golangci-lint` and a gitleaks secret scan. The Azure SDK calls are tested against an in-process HTTP transport, not a live subscription. That includes the Log Analytics schema check in [docs/log-analytics.md](docs/log-analytics.md).
 
 ## Layout
 
