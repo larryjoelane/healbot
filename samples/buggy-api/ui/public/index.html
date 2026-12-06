@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buggy API</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 46rem; line-height: 1.4; }
+    button { margin: 0.25rem 0.4rem 0.25rem 0; }
+    label { display: block; margin-top: 1rem; }
+    input { width: min(100%, 28rem); }
+    pre { background: #f4f4f4; padding: 0.8rem; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>Buggy API</h1>
+  <p>This page calls the .NET API. Every bug is off until you turn it on. Paste the admin token printed by <code>deploy.sh</code>. The token stays in this tab.</p>
+  <p>API: <code id="api"></code></p>
+  <label>Admin token <input id="token" type="password" autocomplete="off"></label>
+  <p>
+    <button type="button" id="load">Load switches</button>
+    <button type="button" id="reset">Turn all off</button>
+  </p>
+  <fieldset>
+    <legend>Switches</legend>
+    <div id="flags"></div>
+    <button type="button" id="apply">Apply</button>
+  </fieldset>
+  <h2>Calls</h2>
+  <p id="calls"></p>
+  <h2>Response</h2>
+  <pre id="out">Waiting.</pre>
+  <script src="/config.js"></script>
+  <script>
+    const flags = ["nullRef", "offByOne", "sqlBadColumn", "nPlusOne", "sqlInjection", "secretInLogs", "slowLeak", "swallowed", "badContainer", "retryStorm"];
+    const api = (window.API_BASE_URL || "http://localhost:5088").replace(/\/$/, "");
+    document.getElementById("api").textContent = api;
+    const box = document.getElementById("flags");
+    for (const name of flags) {
+      const id = "flag-" + name;
+      const label = document.createElement("label");
+      label.innerHTML = '<input type="checkbox" id="' + id + '"> ' + name;
+      box.appendChild(label);
+    }
+    const calls = [
+      ["GET", "/health", null],
+      ["GET", "/api/widgets", null],
+      ["GET", "/api/widgets/99999", null],
+      ["GET", "/api/widgets/with-notes", null],
+      ["GET", "/api/reports/prices", null],
+      ["GET", "/api/widgets/search?q=" + encodeURIComponent("'"), null],
+      ["GET", "/api/diag/connection", null],
+      ["GET", "/api/reports/latency", null],
+      ["POST", "/api/widgets/1/price", null],
+      ["POST", "/api/notes", JSON.stringify({ name: "note.txt", body: "hello" })],
+      ["GET", "/api/dependencies/check", null]
+    ];
+    const callBox = document.getElementById("calls");
+    for (const entry of calls) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = entry[0] + " " + entry[1];
+      button.addEventListener("click", () => call(entry[0], entry[1], entry[2]));
+      callBox.appendChild(button);
+    }
+
+    function show(text) {
+      document.getElementById("out").textContent = text;
+    }
+
+    async function call(method, path, body) {
+      const headers = {};
+      const token = document.getElementById("token").value;
+      if (token) headers["X-Admin-Token"] = token;
+      if (body) headers["Content-Type"] = "application/json";
+      try {
+        const response = await fetch(api + path, { method, headers, body: body || undefined });
+        const text = await response.text();
+        show(method + " " + path + " -> " + response.status + "\n" + text.slice(0, 2000));
+        return { status: response.status, text };
+      } catch (err) {
+        show(String(err));
+        return null;
+      }
+    }
+
+    function snapshotFromChecks() {
+      const patch = {};
+      for (const name of flags) patch[name] = document.getElementById("flag-" + name).checked;
+      return patch;
+    }
+
+    function fillChecks(snapshot) {
+      for (const name of flags) {
+        const key = name.charAt(0).toUpperCase() + name.slice(1);
+        const value = Object.prototype.hasOwnProperty.call(snapshot, name) ? snapshot[name] : snapshot[key];
+        document.getElementById("flag-" + name).checked = Boolean(value);
+      }
+    }
+
+    document.getElementById("load").addEventListener("click", async () => {
+      const result = await call("GET", "/api/admin/bugs", null);
+      if (result && result.status === 200) fillChecks(JSON.parse(result.text));
+    });
+    document.getElementById("reset").addEventListener("click", async () => {
+      const result = await call("POST", "/api/admin/bugs/reset", null);
+      if (result && result.status === 200) fillChecks(JSON.parse(result.text));
+    });
+    document.getElementById("apply").addEventListener("click", async () => {
+      const result = await call("POST", "/api/admin/bugs", JSON.stringify(snapshotFromChecks()));
+      if (result && result.status === 200) fillChecks(JSON.parse(result.text));
+    });
+  </script>
+</body>
+</html>

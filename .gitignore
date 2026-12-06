@@ -35,3 +35,9 @@ override.tf.json
 *.tfvars.json
 !example.tfvars
 !*.tfvars.example
+
+# .NET sample build output
+samples/buggy-api/**/bin/
+samples/buggy-api/**/obj/
+samples/buggy-api/.publish/
+samples/buggy-api/ui/node_modules/
